@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ÉLITE | Haute Horlogerie</title>
+    
+    <!-- Polices de luxe -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;300;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE COULEURS --- */
+        :root {
+            --or: #D4AF37;
+            --or-clair: #f1d592;
+            --noir: #050505;
+            --gris-fonce: #121212;
+            --blanc: #ffffff;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--noir);
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- BARRE DE NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            z-index: 1000;
+            border-bottom: 0.5px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--or);
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--or);
+        }
+
+        /* --- HERO SECTION (PARALLAX) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 120%;
+            /* Image de fond luxe (montre) */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=2000') center/cover;
+            z-index: -1;
+            will-change: transform;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-content p {
+            color: var(--or);
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            animation: fadeInUp 2s ease;
+        }
+
+        /* --- PRODUITS (SHOWCASE) --- */
+        .container {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 80px;
+            color: var(--or);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .product-card {
+            background: var(--gris-fonce);
+            padding: 40px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: 0.5s all ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            border-color: var(--or);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .product-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .price {
+            color: var(--or);
+            font-size: 1.5rem;
+            margin: 15px 0;
+            display: block;
+        }
+
+        /* BOUTON LUXE */
+        .btn-buy {
+            background: transparent;
+            border: 1px solid var(--or);
+            color: var(--or);
+            padding: 15px 35px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            font-size: 0.7rem;
+        }
+
+        .btn-buy:hover {
+            background: var(--or);
+            color: black;
+        }
+
+        /* --- MODAL PAIEMENT RÉEL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 50px;
+            width: 500px;
+            border: 1px solid var(--or);
+            position: relative;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px; top: 20px;
+            color: var(--or);
+            cursor: pointer;
+            font-size: 2rem;
+        }
+
+        .payment-form input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            font-family: inherit;
+        }
+
+        .payment-form input:focus {
+            border-color: var(--or);
+            outline: none;
+        }
+
+        .btn-final {
+            width: 100%;
+            background: var(--or);
+            color: black;
+            border: none;
+            padding: 18px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <nav>
+        <div class="logo">L'ÉLITE</div>
+        <div class="nav-links">
+            <a href="#">Collections</a>
+            <a href="#">Boutiques</a>
+            <a href="#">Héritage</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section avec Parallax -->
+    <header class="hero">
+        <div class="hero-bg" id="parallax"></div>
+        <div class="hero-content">
+            <p>Maîtres du Temps</p>
+            <h1>Précision Éternelle</h1>
+            <button class="btn-buy" onclick="window.scrollTo(0, 800)">Voir la collection</button>
+        </div>
+    </header>
+
+    <!-- Grille des produits -->
+    <section class="container">
+        <h2 class="section-title">Pièces de Collection</h2>
+        
+        <div class="product-grid">
+            <!-- Produit 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=500" alt="Montre 1">
+                <h3>Chronographe Onyx</h3>
+                <span class="price">5 400 €</span>
+                <button class="btn-buy" onclick="ouvrirPaiement('Chronographe Onyx', '5 400 €')">Acheter maintenant</button>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=500" alt="Montre 2">
+                <h3>Royal Gold Edition</h3>
+                <span class="price">12 900 €</span>
+                <button class="btn-buy" onclick="ouvrirPaiement('Royal Gold Edition', '12 900 €')">Acheter maintenant</button>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=500" alt="Montre 3">
+                <h3>Éclipse Nocturne</h3>
+                <span class="price">8 200 €</span>
+                <button class="btn-buy" onclick="ouvrirPaiement('Éclipse Nocturne', '8 200 €')">Acheter maintenant</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fenêtre de Paiement (Modal) -->
+    <div class="modal" id="modalPaiement">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerPaiement()">&times;</span>
+            <h2 style="color: var(--or); margin-bottom: 10px;">Paiement Sécurisé</h2>
+            <p id="infoProduit" style="margin-bottom: 30px; font-size: 0.9rem; color: #888;"></p>
+            
+            <form class="payment-form" onsubmit="validerAchat(event)">
+                <input type="text" placeholder="Nom complet sur la carte" required>
+                <input type="text" placeholder="Numéro de carte (16 chiffres)" maxlength="16" required>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" placeholder="MM/AA" required>
+                    <input type="text" placeholder="CVC" maxlength="3" required>
+                </div>
+                <button type="submit" class="btn-final">Confirmer la commande</button>
+            </form>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="60" style="margin: 0 10px; opacity: 0.6;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" width="40" style="margin: 0 10px; opacity: 0.6;">
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        // 1. EFFET PARALLAX AU SCROLL
+        window.addEventListener('scroll', function() {
+            const parallax = document.getElementById('parallax');
+            let scrollPosition = window.pageYOffset;
+            // On déplace le fond plus lentement que le scroll
+            parallax.style.transform = 'translateY(' + (scrollPosition * 0.4) + 'px)';
+        });
+
+        // 2. GESTION DU TUNNEL D'ACHAT
+        const modal = document.getElementById('modalPaiement');
+        const infoProduit = document.getElementById('infoProduit');
+
+        function ouvrirPaiement(nom, prix) {
+            infoProduit.innerText = "Article : " + nom + " | Total : " + prix;
+            modal.style.display = 'flex';
+        }
+
+        function fermerPaiement() {
+            modal.style.display = 'none';
+        }
+
+        // Fermer si on clique à côté du cadre
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                fermerPaiement();
+            }
+        }
+
+        // 3. SIMULATION DE VALIDATION RÉELLE
+        function validerAchat(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-final');
+            btn.innerText = "Traitement en cours...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert("Paiement accepté ! Vous recevrez un mail de confirmation de L'ÉLITE dans quelques instants.");
+                fermerPaiement();
+                btn.innerText = "Confirmer la commande";
+                btn.style.opacity = "1";
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
